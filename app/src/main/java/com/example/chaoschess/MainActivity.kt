@@ -84,14 +84,14 @@ fun ChaosChessApp() {
     var spinsAvailable by remember { mutableStateOf(3) }
     var lastDrop by remember { mutableStateOf<String?>(null) }
 
-    val playerColor = Color.WHITE
+    val playerColor = Color.White
 
     // Таймер
     LaunchedEffect(gameOver) {
         while (!gameOver) {
             delay(100)
             val t = engine.turn
-            if (t == Color.WHITE) {
+            if (t == Color.White) {
                 whiteTime = (whiteTime - 100).coerceAtLeast(0)
                 if (whiteTime == 0L && !gameOver) {
                     gameOver = true; gameOverMessage = "TERRORIST WIN"
@@ -106,7 +106,7 @@ fun ChaosChessApp() {
                     playSound(context, "terrorist_win")
                 }
             }
-            val left = if (t == Color.WHITE) whiteTime else blackTime
+            val left = if (t == Color.White) whiteTime else blackTime
             if (left <= 20_000 && left > 0 && !bombPlanted) {
                 bombPlanted = true
                 playSound(context, "bomb_planted")
@@ -232,8 +232,8 @@ fun ChaosChessApp() {
     Box(Modifier.fillMaxSize().background(Color(0xFF0A0E1A))) {
         Column(Modifier.fillMaxSize()) {
             ClockDisplay(
-                time = blackTime, isActive = engine.turn == Color.BLACK && !gameOver,
-                bombPlanted = bombPlanted && engine.turn == Color.BLACK,
+                time = blackTime, isActive = engine.turn == Color.Black && !gameOver,
+                bombPlanted = bombPlanted && engine.turn == Color.Black,
                 modifier = Modifier.fillMaxWidth().padding(8.dp)
             )
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -241,8 +241,8 @@ fun ChaosChessApp() {
                 EffectsOverlay(effects, particles, characters)
             }
             ClockDisplay(
-                time = whiteTime, isActive = engine.turn == Color.WHITE && !gameOver,
-                bombPlanted = bombPlanted && engine.turn == Color.WHITE,
+                time = whiteTime, isActive = engine.turn == Color.White && !gameOver,
+                bombPlanted = bombPlanted && engine.turn == Color.White,
                 modifier = Modifier.fillMaxWidth().padding(8.dp)
             )
             Row(Modifier.fillMaxWidth().padding(8.dp),
@@ -363,7 +363,7 @@ fun ChessBoardView(
                         piece?.let {
                             Text(
                                 pieceToEmoji(it), fontSize = 34.sp,
-                                color = if (it.color == Color.WHITE) Color.White else Color.Black
+                                color = if (it.color == Color.White) Color.White else Color.Black
                             )
                         }
                     }
